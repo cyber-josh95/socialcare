@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 // import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import se.verksamhetssystem.socialcare.dto.UserDTO;
@@ -28,6 +29,14 @@ public class UserController {
         Page<User> users = userService.findAll(pageable);
         Page<UserDTO> userDTOs = users.map(userMapper::toDTO);
         return ResponseEntity.ok(userDTOs);
+    }
+
+    @GetMapping("/{id}")
+    // @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<UserDTO> getUserById(@PathVariable Long id) {
+        User user = userService.findById(id);
+        UserDTO userDTO = userMapper.toDTO(user);
+        return ResponseEntity.ok(userDTO);
     }
 
 }
